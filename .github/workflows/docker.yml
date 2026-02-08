@@ -1,0 +1,39 @@
+name: CI - Build & Push Docker Images
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & Push backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./food-delivery-backend
+          push: true
+          tags: |
+            emiliakostovski/food-backend:latest
+            emiliakostovski/food-backend:${{ github.sha }}
+
+      - name: Build & Push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./food-delivery-frontend
+          push: true
+          tags: |
+            emiliakostovski/food-frontend:latest
+            emiliakostovski/food-frontend:${{ github.sha }}
