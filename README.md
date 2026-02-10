@@ -1,4 +1,4 @@
-# README - Continuous Integration and Kubernetes Deployment of a Food Delivery Application
+# Continuous Integration and Kubernetes Deployment of a Food Delivery Application
 
 Овој проект демонстрира DevOps workflow за трислојна веб апликација (frontend + backend + база) користејќи Docker, CI автоматизација и Kubernetes оркестрација.
 Проектот опфаќа:
